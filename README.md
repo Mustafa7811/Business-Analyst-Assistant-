@@ -6,7 +6,21 @@ An AI-powered assistant that automates a business analyst's reporting work. It d
 
 **Built with:** Python, Flask, SQLite, the Claude API, Jira REST API, Mermaid.js
 
+## Screenshots
+<img width="1267" height="713" alt="dashboard look" src="https://github.com/user-attachments/assets/b174150f-2ee8-49ec-98ca-f132dcd56779" />
+
+<img width="544" height="441" alt="input results " src="https://github.com/user-attachments/assets/135fa966-fa92-40bc-b24f-11eeacdca6af" />
+
+<img width="1269" height="711" alt="new task selection" src="https://github.com/user-attachments/assets/0cf66b29-23a4-4222-a384-dae26e9d6966" />
+
+<img width="524" height="452" alt="results from input" src="https://github.com/user-attachments/assets/c927a434-1a23-4225-97d0-077031dbc413" />
+
+<img width="641" height="508" alt="sequence diagram" src="https://github.com/user-attachments/assets/7dfe057a-3c28-4292-b867-287cbe285707" />
+
+
+
 ## Features
+
 - **Style-matched reports:** drafts reports in a BA's own writing style using few-shot examples
 - **Diagram generation:** turns plain-English descriptions into sequence diagrams, rendered live
 - **Jira integration:** imports sprint tickets and generates reports from real data
