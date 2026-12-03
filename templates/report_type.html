@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ report_type_label }}s - BA Report Generator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:#eee"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">BA Workbench <span class="beta-badge">BETA</span></div>
+        <div class="brand-sub">Report Generator</div>
+      </div>
+    </div>
+
+    <div class="new-task-row">
+      <button class="btn-new-task" onclick="openModal()">+ New Task</button>
+      <button class="btn-icon-sq disabled" aria-label="Search (coming soon)" title="Coming soon" disabled>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    {% if jira_configured %}
+    <button class="btn-jira-import" onclick="openJiraModal()">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 8 L20 16 L12 22 L4 16 L4 8 Z"/></svg>
+      Import from Jira
+    </button>
+    {% else %}
+    <button class="btn-jira-import disabled" title="Add JIRA_SITE_URL, JIRA_EMAIL and JIRA_API_TOKEN to your .env file to enable this" disabled>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 8 L20 16 L12 22 L4 16 L4 8 Z"/></svg>
+      Import from Jira
+    </button>
+    {% endif %}
+
+    <div class="nav-label">OVERVIEW</div>
+    <a href="/" class="nav-item"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Overview</span></a>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg>
+      Reports</span><span class="soon">SOON</span></div>
+
+    <div class="nav-label">WORK</div>
+    <a href="/reports/test-summary" class="nav-item {{ 'active' if report_type_slug == 'test-summary' else '' }}"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
+      Test Summary Reports</span></a>
+    <a href="/reports/status" class="nav-item {{ 'active' if report_type_slug == 'status' else '' }}"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="9" y1="12" x2="15" y2="12"/><circle cx="9" cy="16" r="0.5" fill="currentColor"/><line x1="12" y1="16" x2="15" y2="16"/></svg>
+      Status Reports</span></a>
+    <a href="/diagrams" class="nav-item"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="4" x2="5" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="19" y1="4" x2="19" y2="20"/><polyline points="5 9 12 9"/><polyline points="12 14 19 14"/></svg>
+      Diagrams</span></a>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5"/><line x1="11" y1="6" x2="21" y2="6"/><path d="M4 12l1.5 1.5L8 11"/><line x1="11" y1="12" x2="21" y2="12"/><path d="M4 18l1.5 1.5L8 17"/><line x1="11" y1="18" x2="21" y2="18"/></svg>
+      Internal Tasks</span><span class="soon">SOON</span></div>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
+      Time Tracking</span><span class="soon">SOON</span></div>
+
+    <div class="sidebar-footer">
+      <div class="avatar">M</div>
+      <div>
+        <div class="footer-name">Mustafa</div>
+        <div class="footer-role">Business Test Analyst</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="greeting">
+      <h1>{{ report_type_label }}s</h1>
+      <p>Everything drafted in this category, all in one place.</p>
+    </div>
+
+    <div class="content-row" style="grid-template-columns: 1fr;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="dot"></span>{{ report_type_label }}s <span class="panel-count">{{ tasks|length }} / {{ tasks|length }}</span></div>
+        </div>
+        <div id="workbench-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Manual entry modal (existing flow) -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">New {{ report_type_label|lower }}</h2>
+
+    <div id="modal-form">
+      <div class="field">
+        <label class="field-label">Task name</label>
+        <input type="text" id="task-name" placeholder="e.g. Sprint 14 {{ report_type_label|lower }}">
+      </div>
+      <div class="field">
+        <label class="field-label">Raw notes / test data</label>
+        <textarea id="task-notes" placeholder="Paste your raw notes, test results, ticket numbers, blockers, etc."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" id="generate-btn" onclick="generateReport()">Generate draft</button>
+      </div>
+    </div>
+
+    <div id="modal-loading" style="display:none;">
+      <div class="loading-line"><span class="spinner"></span> Drafting report in your style&hellip;</div>
+    </div>
+
+    <div id="modal-result" style="display:none;">
+      <textarea class="report-view report-edit" id="report-text"></textarea>
+      <div class="history-note" id="history-note" style="display:none;"></div>
+      <div class="modal-actions" id="result-actions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Jira import modal (new flow) -->
+<div class="modal-overlay" id="jira-modal-overlay">
+  <div class="modal" style="width: 620px;">
+    <h2 id="jira-modal-title">Import from Jira</h2>
+
+    <div id="jira-step-select">
+      <div class="field">
+        <label class="field-label">Project</label>
+        <select id="jira-project-select" onchange="onJiraProjectChange()">
+          <option value="">Loading projects&hellip;</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Board</label>
+        <select id="jira-board-select" onchange="onJiraBoardChange()" disabled>
+          <option value="">Select a project first</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Sprint</label>
+        <select id="jira-sprint-select" disabled>
+          <option value="">Select a board first</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeJiraModal()">Cancel</button>
+        <button class="btn-primary" onclick="loadJiraIssues()">Load issues</button>
+      </div>
+      <div id="jira-select-error" style="color:#e24b4a; font-size:12.5px; margin-top:8px;"></div>
+    </div>
+
+    <div id="jira-step-issues" style="display:none;">
+      <div class="field-label" style="margin-bottom:8px;">Select the tickets to include in this report</div>
+      <div id="jira-issue-list" class="jira-issue-list"></div>
+      <div class="field" style="margin-top:14px;">
+        <label class="field-label">Report name</label>
+        <input type="text" id="jira-task-name" placeholder="e.g. Sprint 14 {{ report_type_label|lower }}">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeJiraModal()">Cancel</button>
+        <button class="btn-primary" onclick="generateReportFromJira()">Generate draft</button>
+      </div>
+    </div>
+
+    <div id="jira-loading" style="display:none;">
+      <div class="loading-line"><span class="spinner"></span> <span id="jira-loading-text">Working&hellip;</span></div>
+    </div>
+
+    <div id="jira-result" style="display:none;">
+      <textarea class="report-view report-edit" id="jira-report-text"></textarea>
+      <div class="history-note" id="jira-history-note" style="display:none;"></div>
+      <div class="modal-actions" id="jira-result-actions"></div>
+
+      <div id="jira-closures-section" style="display:none; margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+        <div class="field-label" style="margin-bottom:8px;">Claude suggests closing these tickets:</div>
+        <div id="jira-closures-list" class="jira-issue-list"></div>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="closeSelectedJiraTickets()">Close selected tickets</button>
+        </div>
+        <div id="jira-close-results" style="margin-top:10px; font-size:12.5px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__INITIAL_TASKS__ = {{ tasks|tojson }};
+  window.__REPORT_TYPE__ = {{ report_type_label|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/report_type.js') }}"></script>
+<script src="{{ url_for('static', filename='js/jira_import.js') }}"></script>
+</body>
+</html>

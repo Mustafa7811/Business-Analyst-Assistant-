@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diagrams - BA Report Generator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:#eee"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">BA Workbench <span class="beta-badge">BETA</span></div>
+        <div class="brand-sub">Report Generator</div>
+      </div>
+    </div>
+
+    <div class="new-task-row">
+      <button class="btn-new-task" onclick="openModal()">+ New Diagram</button>
+      <button class="btn-icon-sq disabled" aria-label="Search (coming soon)" title="Coming soon" disabled>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-label">OVERVIEW</div>
+    <a href="/" class="nav-item"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Overview</span></a>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg>
+      Reports</span><span class="soon">SOON</span></div>
+
+    <div class="nav-label">WORK</div>
+    <a href="/reports/test-summary" class="nav-item"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
+      Test Summary Reports</span></a>
+    <a href="/reports/status" class="nav-item"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="9" y1="12" x2="15" y2="12"/><circle cx="9" cy="16" r="0.5" fill="currentColor"/><line x1="12" y1="16" x2="15" y2="16"/></svg>
+      Status Reports</span></a>
+    <a href="/diagrams" class="nav-item active"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="4" x2="5" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="19" y1="4" x2="19" y2="20"/><polyline points="5 9 12 9"/><polyline points="12 14 19 14"/></svg>
+      Diagrams</span><span class="count orange">{{ diagrams|length }}</span></a>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5"/><line x1="11" y1="6" x2="21" y2="6"/><path d="M4 12l1.5 1.5L8 11"/><line x1="11" y1="12" x2="21" y2="12"/><path d="M4 18l1.5 1.5L8 17"/><line x1="11" y1="18" x2="21" y2="18"/></svg>
+      Internal Tasks</span><span class="soon">SOON</span></div>
+    <div class="nav-item disabled"><span class="left">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
+      Time Tracking</span><span class="soon">SOON</span></div>
+
+    <div class="sidebar-footer">
+      <div class="avatar">M</div>
+      <div>
+        <div class="footer-name">Mustafa</div>
+        <div class="footer-role">Business Test Analyst</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="greeting">
+      <h1>Sequence Diagrams</h1>
+      <p>Describe a flow in plain English, get a sequence diagram back.</p>
+    </div>
+
+    <div class="content-row" style="grid-template-columns: 1fr;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="dot"></span>Saved Diagrams <span class="panel-count">{{ diagrams|length }} / {{ diagrams|length }}</span></div>
+        </div>
+        <div id="diagram-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" style="width: 640px;">
+    <h2 id="modal-title">New sequence diagram</h2>
+
+    <div id="modal-form">
+      <div class="field">
+        <label class="field-label">Diagram name</label>
+        <input type="text" id="diagram-name" placeholder="e.g. User registration and login flow">
+      </div>
+      <div class="field">
+        <label class="field-label">Describe the flow</label>
+        <textarea id="diagram-description" style="min-height: 140px;" placeholder="e.g. User submits registration form. Frontend sends data to the API. API checks if username already exists in the database. If it exists, return an error to the user. If not, save the new user and return success, then log the user in automatically."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" id="generate-btn" onclick="generateDiagram()">Generate diagram</button>
+      </div>
+    </div>
+
+    <div id="modal-loading" style="display:none;">
+      <div class="loading-line"><span class="spinner"></span> Drafting your sequence diagram&hellip;</div>
+    </div>
+
+    <div id="modal-result" style="display:none;">
+      <div class="diagram-preview" id="diagram-preview"></div>
+      <details style="margin-top: 10px;">
+        <summary style="cursor:pointer; font-size:12px; color: var(--text-secondary);">View Mermaid code</summary>
+        <pre class="mermaid-code" id="diagram-code"></pre>
+      </details>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="copyDiagramCode()">Copy code</button>
+        <button class="btn-primary" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__INITIAL_DIAGRAMS__ = {{ diagrams|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/diagrams.js') }}"></script>
+</body>
+</html>
