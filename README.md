@@ -36,7 +36,8 @@ ba_report_generator/
 
 ## Setup (macOS, step by step)
 
-1. Unzip this into a project folder and open it in VS Code.
+1. git clone https://github.com/Mustafa7811/Business-Analyst-Assistant-.git
+cd Business-Analyst-Assistant-
 2. Open a terminal in VS Code (`` Ctrl+` ``).
 3. Create and activate a virtual environment:
    ```
