@@ -1,9 +1,17 @@
 # BA Report Generator
 
-A Flask app that drafts test summary / status reports in a specific BA's writing
-style using the Anthropic API, generates sequence diagrams from plain-English
-descriptions, and can pull real ticket data from Jira to generate reports (with
-AI-suggested ticket closures you review and confirm).
+
+
+An AI-powered assistant that automates a business analyst's reporting work. It drafts test summary and status reports in a specific BA's writing style, turns plain-English descriptions into sequence diagrams, and pulls real ticket data from Jira.
+
+**Built with:** Python, Flask, SQLite, the Claude API, Jira REST API, Mermaid.js
+
+## Features
+- **Style-matched reports:** drafts reports in a BA's own writing style using few-shot examples
+- **Diagram generation:** turns plain-English descriptions into sequence diagrams, rendered live
+- **Jira integration:** imports sprint tickets and generates reports from real data
+- **Human in the loop:** suggests tickets to close, but nothing changes in Jira until you confirm
+- **Trend detection:** uses your last three saved reports to spot patterns in new ones
 
 ## Project structure
 
